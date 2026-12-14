@@ -228,41 +228,41 @@ Each live box saves its transcript and screenshots under `artifacts/verify/<pr>/
 
 **Depends on**
 
-- [ ] PR1 merged.
+- [x] PR1 merged.
 
 **Files**
 
-- [ ] `src/domain/transliterate.ts`, `src/ui/Transliterator.tsx`, `src/app/page.tsx`, `src/app/layout.tsx` (title)
-- [ ] `fixtures/cases.csv`, `tests/support/cases.ts` (one CSV reader for Vitest and Playwright)
-- [ ] `tests/transliterate.test.ts`, `tests/cases.test.ts`, `tests/e2e/transliterate.spec.ts`
-- [ ] `.claude/skills/verify-latinizator/features/transliterate.md`
+- [x] `src/domain/transliterate.ts`, `src/ui/Transliterator.tsx`, `src/app/page.tsx`, `src/app/layout.tsx` (title)
+- [x] `fixtures/cases.csv`, `tests/support/cases.ts` (one CSV reader for Vitest and Playwright)
+- [x] `tests/transliterate.test.ts`, `tests/cases.test.ts`, `tests/e2e/transliterate.spec.ts`
+- [x] `.claude/skills/verify-latinizator/features/transliterate.md`
 
 **Change**
 
-- [ ] Add `transliterate` per [the rules](#transliteration-rules), the input and output boxes, and the [page text](#page-text) except the button and status.
+- [x] Add `transliterate` per [the rules](#transliteration-rules), the input and output boxes, and the [page text](#page-text) except the button and status.
 
 **Result**
 
-- [ ] Typing Cyrillic updates the Latin output, keeping line breaks and capitals.
+- [x] Typing Cyrillic updates the Latin output, keeping line breaks and capitals.
 
 **Unit**
 
-- [ ] `tests/transliterate.test.ts` checks every CSV row for exact equality.
-- [ ] It checks that `Жельо Цветков\nул. Юрий Венелин 5` gives `Zhelyo Tsvetkov\nul. Yuriy Venelin 5`.
-- [ ] It checks the decomposed `й`, mixed-case `бЪлгария` giving `bulgaria`, and that `ѝ`, Latin letters, digits, and `№` pass through.
-- [ ] `tests/cases.test.ts` fails unless the CSV has at least 20 rows, all 30 letters, a Title Case word, an ALL CAPS word, punctuation, an ending `-ия`, `-ия` before a hyphen, `-ия` before punctuation, a lone capital, and an initial.
-- [ ] `npm run verify` exits 0.
+- [x] `tests/transliterate.test.ts` checks every CSV row for exact equality.
+- [x] It checks that `Жельо Цветков\nул. Юрий Венелин 5` gives `Zhelyo Tsvetkov\nul. Yuriy Venelin 5`.
+- [x] It checks the decomposed `й`, mixed-case `бЪлгария` giving `bulgaria`, and that `ѝ`, Latin letters, digits, and `№` pass through.
+- [x] `tests/cases.test.ts` fails unless the CSV has at least 20 rows, all 30 letters, a Title Case word, an ALL CAPS word, punctuation, an ending `-ия`, `-ия` before a hyphen, `-ия` before punctuation, a lone capital, and an initial.
+- [x] `npm run verify` exits 0.
 
 **Live** (with `verify-latinizator`, local production build, four profiles)
 
-- [ ] Type every CSV input with real key events. Pass when each output equals its expected value.
-- [ ] Type `Жельо Цветков`, Enter, `ул. Юрий Венелин 5`. Pass when the output is right after each key and ends as two lines.
-- [ ] Pass when the title, `h1`, and both labels equal [Page text](#page-text).
+- [x] Type every CSV input with real key events. Pass when each output equals its expected value.
+- [x] Type `Жельо Цветков`, Enter, `ул. Юрий Венелин 5`. Pass when the output is right after each key and ends as two lines.
+- [x] Pass when the title, `h1`, and both labels equal [Page text](#page-text).
 
 **Perf**
 
-- [ ] Metric: time from each `input` event until the output holds the expected value. Probe: an in-page timer over 50 keystrokes after 500 characters are already in the box. Baseline: PR1 has no input, so this PR records the first number. Fail if any keystroke exceeds 100 ms.
-- [ ] Script bytes: measure `main` first. Fail above 170,000 bytes gzipped.
+- [x] Metric: time from each `input` event until the output holds the expected value. Probe: an in-page timer over 50 keystrokes after 500 characters are already in the box. Baseline: PR1 has no input, so this PR records the first number. Fail if any keystroke exceeds 100 ms.
+- [x] Script bytes: measure `main` first. Fail above 170,000 bytes gzipped.
 
 **Review**
 
