@@ -7,7 +7,6 @@ export const cases: Case[] = parse(readFileSync(new URL("../../fixtures/cases.cs
   columns: true,
 });
 
-// Typed one key at a time, each key paired with the Latin it adds to the output. Written by hand from the table.
 export const twoLineSteps: [key: string, latin: string][] = [
   ["Ж", "Zh"], ["е", "e"], ["л", "l"], ["ь", "y"], ["о", "o"], [" ", " "],
   ["Ц", "Ts"], ["в", "v"], ["е", "e"], ["т", "t"], ["к", "k"], ["о", "o"], ["в", "v"],

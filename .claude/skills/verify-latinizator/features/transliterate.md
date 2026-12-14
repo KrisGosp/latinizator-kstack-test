@@ -21,7 +21,7 @@ Preconditions:
 
 - **Run.** `node .claude/skills/verify-latinizator/scripts/drive.mjs --pr <label> --feature transliterate`. Each profile logs `action: open <url>/`.
 - **Page text.** Read the title, the level-1 heading by role, and the `label` texts. The transcript shows `"labels":["Текст на кирилица","Текст на латиница"]` and `PASS labels read Текст на кирилица, Текст на латиница`.
-- **Every CSV row.** Find both boxes by label. For each row of `fixtures/cases.csv`, empty the input, type the input with `pressSequentially` (real key events), and read the output. Each row logs `{"typed":…,"output":…}` and `PASS typed "<input>" shows "<expected>"`.
+- **Every CSV row.** Find both boxes by label. For each row of `fixtures/cases.csv`, empty the input, type the input one character at a time with `pressSequentially`, and read the output. Cyrillic characters fire trusted `beforeinput` and `input` events but no `keydown`, because Playwright has no keys for them. Each row logs `{"typed":…,"output":…}` and `PASS typed "<input>" shows "<expected>"`.
 - **Two lines, key by key.** Empty the input, then send each key from `twoLineSteps` in `tests/support/cases.ts`, with a real Enter between the lines. Read the output after every key and compare it with the hand-written expectation. The transcript shows `"mismatches":[]`, `PASS two-line output right after each of 32 keys`, and the final two-line output.
 - **Console.** The transcript shows `"consoleErrors":[]` and `PASS no console errors`.
 - **Proof.** `artifacts/verify/<label>/transliterate-<profile>.png` shows the two-line input and output, `transliterate-<profile>.aria.txt` holds both labelled text boxes, and `transcript.md` ends with `RESULT PASS`.
