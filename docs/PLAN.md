@@ -190,39 +190,39 @@ Each live box saves its transcript and screenshots under `artifacts/verify/<pr>/
 
 **Depends on**
 
-- [ ] Nothing. Local `main` is ahead of `origin/main` by the manager's docs commits and this plan. Branch from local `main`.
+- [x] Nothing. Local `main` is ahead of `origin/main` by the manager's docs commits and this plan. Branch from local `main`.
 
 **Files**
 
-- [ ] `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`
-- [ ] `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.gitattributes` (LF for `fixtures/*.csv`), `README.md`
-- [ ] `src/app/layout.tsx`, `src/app/page.tsx` (placeholder with the `h1` only)
-- [ ] `src/domain/README.md`, `src/platform/README.md`, `src/ui/README.md`, each stating its import rule
-- [ ] `tests/architecture.test.ts`, `tests/e2e/smoke.spec.ts`
-- [ ] `.claude/skills/verify-latinizator/` (created by the skill below)
+- [x] `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`
+- [x] `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.gitattributes` (LF for `fixtures/*.csv`), `README.md`
+- [x] `src/app/layout.tsx`, `src/app/page.tsx` (placeholder with the `h1` only)
+- [x] `src/domain/README.md`, `src/platform/README.md`, `src/ui/README.md`, each stating its import rule
+- [x] `tests/architecture.test.ts`, `tests/e2e/smoke.spec.ts`
+- [x] `.claude/skills/verify-latinizator/` (created by the skill below)
 
 **Change**
 
-- [ ] Run the **architect** skill against [Folder structure](#folder-structure) and create the layout.
-- [ ] Set up Next.js, the [lint rules](#lint-rules), Vitest, Playwright with the four profiles, and `npm run verify`.
-- [ ] Run `/pstack:create-verification-skill`. It writes `.claude/skills/verify-latinizator/` with Launch, Doctor, Drive, Evidence, Cleanup, and a `features/` folder. Launch builds and starts the production server on a port it owns and stops only that process.
+- [x] Run the **architect** skill against [Folder structure](#folder-structure) and create the layout.
+- [x] Set up Next.js, the [lint rules](#lint-rules), Vitest, Playwright with the four profiles, and `npm run verify`.
+- [x] Run `/pstack:create-verification-skill`. It writes `.claude/skills/verify-latinizator/` with Launch, Doctor, Drive, Evidence, Cleanup, and a `features/` folder. Launch builds and starts the production server on a port it owns and stops only that process.
 
 **Result**
 
-- [ ] A local page with `lang="bg"` shows `Транслитерация на латиница`.
+- [x] A local page with `lang="bg"` shows `Транслитерация на латиница`.
 
 **Unit**
 
-- [ ] `npm run verify` exits 0 from a fresh `npm ci`.
-- [ ] `tests/architecture.test.ts` writes temporary probe files, lints them, and removes them. It expects an error for each of these: `domain` imports `ui` by relative path, `domain` imports `react`, `domain` reads `window`, `app` imports `platform`, and a file sits in `src/` outside the four folders. It expects no error for `ui` importing `domain`.
+- [x] `npm run verify` exits 0 from a fresh `npm ci`.
+- [x] `tests/architecture.test.ts` writes temporary probe files, lints them, and removes them. It expects an error for each of these: `domain` imports `ui` by relative path, `domain` imports `react`, `domain` reads `window`, `app` imports `platform`, and a file sits in `src/` outside the four folders. It expects no error for `ui` importing `domain`.
 
 **Live**
 
-- [ ] Follow `verify-latinizator` end to end: Launch, Doctor, Drive the page, capture, Cleanup. Pass when all four profiles show the `h1` and `lang="bg"` with no console errors, the port is free afterwards, and the evidence files still exist.
+- [x] Follow `verify-latinizator` end to end: Launch, Doctor, Drive the page, capture, Cleanup. Pass when all four profiles show the `h1` and `lang="bg"` with no console errors, the port is free afterwards, and the evidence files still exist.
 
 **Perf**
 
-- [ ] Metric: gzipped bytes of all scripts that `/` loads. Probe: a Playwright spec that gzips each script response. Baseline: none, `main` has no app. Record the PR1 number in the PR body. Fail above 170,000 bytes (the prototype's near-empty page measured 137,219).
+- [x] Metric: gzipped bytes of all scripts that `/` loads. Probe: a Playwright spec that gzips each script response. Baseline: none, `main` has no app. Record the PR1 number in the PR body. Fail above 170,000 bytes (the prototype's near-empty page measured 137,219).
 
 ## PR2: the page transliterates
 
