@@ -6,6 +6,7 @@ This directory is the maintained source for verifying what a Latinizator user se
 
 - Run Launch from [SKILL.md](../SKILL.md). The page is at the `url` that Launch prints, `http://127.0.0.1:3418` by default.
 - Doctor reports `healthy`.
+- For a deployed page, skip Launch and Doctor and pass `--url <url>` to Drive ([Live target](../SKILL.md#live-target)).
 - Never drive an instance this run did not launch.
 - The page has no stored data. Every visit starts empty.
 
@@ -30,3 +31,4 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 - [Page](./page.md) (`page`) covers the heading, the document title, and `lang="bg"`.
 - [Transliterate](./transliterate.md) (`transliterate`) covers the two labelled boxes, every CSV row typed key by key, and the two-line case checked after each key.
+- [Copy](./copy.md) (`copy`) covers the `Копирай` button, a real keyboard paste in Chromium, the recorded copy in WebKit, the `execCommand` fallback, the failure status, and the status clearing.
