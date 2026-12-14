@@ -1,3 +1,10 @@
+import { Transliterator } from "../ui/Transliterator";
+
 export default function Home() {
-  return <h1>Транслитерация на латиница</h1>;
+  return (
+    <main>
+      <h1>Транслитерация на латиница</h1>
+      <Transliterator />
+    </main>
+  );
 }
