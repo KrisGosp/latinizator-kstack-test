@@ -9,7 +9,7 @@ Estimates are the manager's own, with 20-30% buffer.
 | PR | Goal | Estimate (with buffer) | Actual | Verdict |
 |----|------|------------------------|--------|---------|
 | PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | about 12 min (lead session) | VERIFIED, merged (c5c7154) |
-| PR2 | The page transliterates | 1.5 h | about 20 min (lead session) | VERIFIED, waiting for user review (PR #2) |
+| PR2 | The page transliterates | 1.5 h | about 20 min (lead session) | VERIFIED, merged (4340f9c) |
 | PR3 | Copy button and live-page check | 2 h | | |
 
 ## Conditions
@@ -21,6 +21,8 @@ Blocking findings solved by hand-out order or command text instead of a replan. 
 | PR1 | `docs/PROJECT.md` has an uncommitted edit by the user (section 6, ѝ). Leave it uncommitted and do not discard it. |
 | PR2 | PROJECT.md section 6 says ѝ is written i. This overrides the plan wherever it says ѝ passes through (rules, the third Unit box, Needs the user item 4). ѝ gives i and Ѝ gives I; both are letters inside a word and count for ALL CAPS. Normalize и + U+0300 (and И + U+0300) to ѝ (Ѝ) before conversion, as for the breve. The unit test expects Каза ѝ to give Kaza i, and `fixtures/cases.csv` gets that row. |
 | PR2 | `docs/PROJECT.md` still has the user's uncommitted edit (section 6, ѝ). Leave it uncommitted and do not discard it. |
+| PR3 | The live URL is https://latinizator-kstack-test.vercel.app. Branch from up-to-date `main`. |
+| PR3 | Open the PR and do not merge it; the plan needs the user review. The three after-merge Live boxes cannot run before the merge: leave them unticked. The manager runs them after the merge. |
 
 ## For the plan review
 
@@ -90,3 +92,4 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: PR2 VERIFIED (fresh reviewer reran every box except the user Review box, no blocking findings). Not merged: the plan needs the user review of PR #2.
 - 2026-12-14: PR2 still waiting for user review (PR #2 open, not merged). No run started. The user committed the ѝ edit to PROJECT.md (0c9f0e0, docs only, part of PR #2).
 - 2026-12-14: PR2 still waiting for user review (second check: PR #2 open and mergeable, main unchanged since the verdict, so no re-review). No Vercel deployment on the repo yet. No run started.
+- 2026-12-14: PR2 accepted: the user merged PR #2 (4340f9c), Vercel reports success and the live page loads. The live URL is supplied (73aca27). Handed out PR3.
