@@ -4,7 +4,7 @@ import {
   pasteInto,
   readClickToStatus,
   readCopies,
-  seedClipboard,
+  plantSentinel,
   stubClipboard,
   timeClickToStatus,
   type ClipboardStub,
@@ -30,7 +30,7 @@ async function open(page: Page, stub: ClipboardStub) {
 }
 
 test("the button reads Копирай and is disabled on an empty page", async ({ page }) => {
-  const { button: copy, status } = await open(page, "record");
+  const { button: copy, status } = await open(page, "bothWork");
   await expect(copy).toHaveText(button);
   await expect(copy).toBeDisabled();
   await expect(status).toHaveAttribute("aria-live", "polite");
@@ -38,9 +38,9 @@ test("the button reads Копирай and is disabled on an empty page", async (
 });
 
 const paths: { stub: ClipboardStub; via: Copy["via"]; title: string }[] = [
-  { stub: "record", via: "writeText", title: "one click copies the shown output" },
-  { stub: "missing", via: "execCommand", title: "with no navigator.clipboard the fallback copies the shown output" },
-  { stub: "rejecting", via: "execCommand", title: "when writeText rejects the fallback copies the shown output" },
+  { stub: "bothWork", via: "writeText", title: "one click copies the shown output" },
+  { stub: "noClipboardApi", via: "execCommand", title: "with no navigator.clipboard the fallback copies the shown output" },
+  { stub: "writeTextRejects", via: "execCommand", title: "when writeText rejects the fallback copies the shown output" },
 ];
 
 for (const { stub, via, title } of paths) {
@@ -49,7 +49,7 @@ for (const { stub, via, title } of paths) {
     const canPaste = browserName === "chromium";
     if (canPaste) {
       const sentinel = `sentinel ${testInfo.testId} ${testInfo.repeatEachIndex} ${Date.now()}`;
-      expect(await seedClipboard(box.input, sentinel)).toBe(sentinel);
+      expect(await plantSentinel(box.input, sentinel)).toBe(sentinel);
       await box.input.fill("");
     }
     await box.input.pressSequentially("Жельо Цветков");
@@ -71,7 +71,7 @@ for (const { stub, via, title } of paths) {
 }
 
 test("when both copy paths fail the status says so", async ({ page }) => {
-  const box = await open(page, "failing");
+  const box = await open(page, "bothFail");
   await box.input.pressSequentially("София");
   await box.button.click();
   await expect(box.status).toHaveText(failed);
@@ -79,7 +79,7 @@ test("when both copy paths fail the status says so", async ({ page }) => {
 });
 
 test("the status clears when the input changes", async ({ page }) => {
-  const box = await open(page, "record");
+  const box = await open(page, "bothWork");
   await box.input.pressSequentially("София");
   await box.button.click();
   await expect(box.status).toHaveText(copied);
@@ -99,7 +99,7 @@ test("a copy that settles after the input changed shows no status", async ({ pag
       held.__settled = true;
     };
   });
-  const box = await open(page, "record");
+  const box = await open(page, "bothWork");
   await box.input.pressSequentially("София");
   await box.button.click();
   await expect.poll(() => page.evaluate(() => typeof (window as unknown as Held).__release)).toBe("function");

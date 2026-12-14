@@ -15,7 +15,6 @@ type Box = {
   remove(): void;
 };
 
-// Enough of a page for the selection fallback: execCommand("copy") copies the focused box's selection.
 function fakePage(copyWorks: boolean | "throws") {
   const button = { focus: () => (page.document.activeElement = button) };
   const attached = new Set<Box>();

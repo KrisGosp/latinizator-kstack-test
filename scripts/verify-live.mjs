@@ -1,5 +1,3 @@
-// Usage: npm run verify:live -- <url>
-// Runs every Playwright spec in tests/e2e/ in the four profiles against a deployed page.
 import { spawnSync } from "node:child_process";
 
 const usage = "usage: npm run verify:live -- <url>, for example npm run verify:live -- https://example.vercel.app";

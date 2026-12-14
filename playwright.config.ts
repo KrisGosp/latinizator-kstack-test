@@ -1,7 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3417;
-// Set by scripts/verify-live.mjs to run the specs against a deployed page.
 const liveUrl = process.env.VERIFY_LIVE_URL;
 
 export default defineConfig({

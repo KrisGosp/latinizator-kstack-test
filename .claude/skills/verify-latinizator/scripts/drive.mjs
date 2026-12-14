@@ -8,7 +8,7 @@ import {
   pasteInto,
   readClickToStatus,
   readCopies,
-  seedClipboard,
+  plantSentinel,
   stubClipboard,
   timeClickToStatus,
 } from "../../../../tests/support/clipboard.ts";
@@ -180,11 +180,10 @@ async function textOnceSettled(locator, want) {
   return text;
 }
 
-// Types the two lines, clicks once, and reads back what the clipboard got.
 async function copyTwoLines(page, box, stub, via, canPaste, checks, slug) {
   if (canPaste) {
     const sentinel = `sentinel ${stub} ${Date.now()}`;
-    const seeded = await seedClipboard(box.input, sentinel);
+    const seeded = await plantSentinel(box.input, sentinel);
     checks.push([`${stub}: clipboard seeded with a sentinel by keyboard copy`, seeded === sentinel]);
     await box.input.fill("");
   }
@@ -218,7 +217,7 @@ async function driveCopy(page, slug) {
   const errors = [];
   const checks = [];
 
-  const box = await openWithStub(page, "record", errors);
+  const box = await openWithStub(page, "bothWork", errors);
   const before = {
     button: await box.button.innerText(),
     disabled: await box.button.isDisabled(),
@@ -230,7 +229,7 @@ async function driveCopy(page, slug) {
     [`button reads ${copyLabel} and is disabled on an empty page`, before.button === copyLabel && before.disabled],
     ['status is an empty aria-live="polite" element', before.ariaLive === "polite" && before.status === ""],
   );
-  await copyTwoLines(page, box, "record", "writeText", canPaste, checks, slug);
+  await copyTwoLines(page, box, "bothWork", "writeText", canPaste, checks, slug);
 
   log("- action: type София, click, then press Backspace");
   await box.input.fill("");
@@ -242,20 +241,20 @@ async function driveCopy(page, slug) {
   log(`- observed: ${JSON.stringify({ afterClick, afterEdit })}`);
   checks.push(["status clears when the input changes", afterClick === copiedText && afterEdit === ""]);
 
-  for (const stub of ["missing", "rejecting"]) {
+  for (const stub of ["noClipboardApi", "writeTextRejects"]) {
     const other = await context.newPage();
     await copyTwoLines(other, await openWithStub(other, stub, errors), stub, "execCommand", canPaste, checks);
     await other.close();
   }
 
   const failing = await context.newPage();
-  const failBox = await openWithStub(failing, "failing", errors);
+  const failBox = await openWithStub(failing, "bothFail", errors);
   log("- action: type София and click with both copy paths failing");
   await failBox.input.pressSequentially("София");
   await failBox.button.click();
   const failStatus = await textOnceSettled(failBox.status, failedText);
-  log(`- observed: ${JSON.stringify({ stub: "failing", status: failStatus, copies: await readCopies(failing) })}`);
-  checks.push([`failing: status reads ${failedText}`, failStatus === failedText]);
+  log(`- observed: ${JSON.stringify({ stub: "bothFail", status: failStatus, copies: await readCopies(failing) })}`);
+  checks.push([`bothFail: status reads ${failedText}`, failStatus === failedText]);
   await failing.close();
 
   log(`- observed: ${JSON.stringify({ consoleErrors: errors })}`);
