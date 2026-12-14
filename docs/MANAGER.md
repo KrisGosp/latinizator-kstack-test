@@ -88,3 +88,4 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: PR1 VERIFIED (fresh reviewer reran every box, no blocking findings). Merged PR #1 (c5c7154).
 - 2026-12-14: handed out PR2. The user can connect Vercel now; the live URL is needed before PR3.
 - 2026-12-14: PR2 VERIFIED (fresh reviewer reran every box except the user Review box, no blocking findings). Not merged: the plan needs the user review of PR #2.
+- 2026-12-14: PR2 still waiting for user review (PR #2 open, not merged). No run started. The user committed the ѝ edit to PROJECT.md (0c9f0e0, docs only, part of PR #2).
