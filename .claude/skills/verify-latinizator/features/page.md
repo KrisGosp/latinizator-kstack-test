@@ -23,7 +23,7 @@ Preconditions:
 - **Heading.** Read the level-1 headings by role. The transcript shows `"h1":["Транслитерация на латиница"]` and `PASS one h1 reading Транслитерация на латиница`.
 - **Title and language.** Read `document.title` and `html[lang]`. The transcript shows `PASS title is Транслитерация на латиница` and `PASS html lang="bg"`.
 - **Console.** Collect `console` errors and `pageerror` events during the load. The transcript shows `"consoleErrors":[]` and `PASS no console errors`.
-- **Proof.** `artifacts/verify/<label>/page-<profile>.png` shows the heading, `page-<profile>.aria.txt` holds `heading "Транслитерация на латиница" [level=1]`, and `transcript.md` ends with `RESULT PASS`.
+- **Proof.** `artifacts/verify/<label>/page-<profile>.png` shows the heading, `page-<profile>.aria.txt` holds `heading "Транслитерация на латиница" [level=1]`, and `transcript-page.md` ends with `RESULT PASS`.
 
 ## Gotchas
 
