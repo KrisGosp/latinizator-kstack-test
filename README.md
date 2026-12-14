@@ -19,6 +19,7 @@ npx playwright install chromium webkit
 | `npm test` | Vitest, including the layer-boundary test |
 | `npm run e2e` | Playwright in four profiles against `next build && next start` on port 3417. Fails if the port is taken. |
 | `npm run verify` | lint, `tsc --noEmit`, `npm test`, `npm run build`, `npm run e2e` |
+| `npm run verify:live -- <url>` | The same Playwright specs in four profiles against a deployed page, with no local server. Extra arguments go to `playwright test`. |
 
 ## Layout
 
