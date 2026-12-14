@@ -8,6 +8,9 @@ Estimates are the manager's own, with 20-30% buffer.
 
 | PR | Goal | Estimate (with buffer) | Actual | Verdict |
 |----|------|------------------------|--------|---------|
+| PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | | |
+| PR2 | The page transliterates | 1.5 h | | |
+| PR3 | Copy button and live-page check | 2 h | | |
 
 ## Conditions
 
@@ -15,6 +18,8 @@ Blocking findings solved by hand-out order or command text instead of a replan. 
 
 | PR | Condition |
 |----|-----------|
+| PR1 | `docs/PROJECT.md` has an uncommitted edit by the user (section 6, ѝ). Leave it uncommitted and do not discard it. |
+| PR2 | PROJECT.md section 6 says ѝ is written i. This overrides the plan wherever it says ѝ passes through (rules, the third Unit box, Needs the user item 4). ѝ gives i and Ѝ gives I; both are letters inside a word and count for ALL CAPS. Normalize и + U+0300 (and И + U+0300) to ѝ (Ѝ) before conversion, as for the breve. The unit test expects Каза ѝ to give Kaza i, and `fixtures/cases.csv` gets that row. |
 
 ## For the plan review
 
@@ -42,6 +47,18 @@ Found but not fixed. Revisit after the MVP.
 
 | Found in | Issue | Severity | Decision |
 |----------|-------|----------|----------|
+| PLAN review 1 | PR3 holds two changes: copy button and `verify:live`. | Minor | Accepted, `verify:live` is test tooling. |
+| PLAN review 1 | Copy fallback is described two ways (hidden textarea or the output textarea). A `display:none` textarea cannot be selected, and iOS needs `setSelectionRange`. | Minor | Watch in the PR3 report. |
+| PLAN review 1 | PR3 after-merge box does not say the two-line case is typed key by key on the live URL. | Minor | The local PR2 box covers it. |
+| PLAN review 1 | Combining marks such as a stress accent split a word, so -ия can be missed. | Minor | Log only. |
+| PLAN review 1 | The Vercel deploy check reads commit statuses only. If it never appears, check GitHub deployments for the sha. | Minor | Watch in PR3. |
+| PLAN review 2 | PR3 checks the live URL only after merge; a preview-deploy run before merge would catch failures earlier. | Minor | Consider at PR3. |
+| PLAN review 2 | PR1 has no favicon in its files; a favicon 404 could fail the no-console-errors box. | Minor | Lead's call in PR1. |
+| PLAN review 2 | `tests/cases.test.ts` does not require a lower-case row, the three България/български rows, or the ѝ row. | Minor | Log only. |
+| PLAN review 2 | File lists omit the perf specs and give no full path for `features/copy.md`. | Minor | Log only. |
+| PLAN review 2 | 100 ms keystroke gate may be flaky without warm-up keystrokes. | Minor | Watch in PR2. |
+| PLAN review 2 | Copy fallback after an async `writeText` rejection may fail on real Safari; unproven. | Minor | Watch in PR3; iPhone test after deploy. |
+| PLAN review 2 | Node version is not pinned for Vercel (`engines`). | Minor | Watch at PR3 deploy check. |
 
 ## Cut or deferred
 
@@ -51,3 +68,7 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 
 - 2026-12-14: intake done, PROJECT.md written.
 - 2026-12-14: handed out the planning run (docs/PLAN.md). The earlier manager session failed before any planning session ran (loop.log), so there is no earlier result.
+- 2026-12-14: plan review 1: one BLOCKING (plan keeps ѝ Cyrillic, user added translate-ѝ-to-i to PROJECT.md), solved by a PR2 condition. No replan.
+- 2026-12-14: plan review 2 (conditions included): PASS, minor findings on the issue list.
+- 2026-12-14: plan approved.
+- 2026-12-14: handed out PR1. The planning run finished (7200ced).
