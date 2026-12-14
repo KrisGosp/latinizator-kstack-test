@@ -9,7 +9,8 @@ if (!state) {
 }
 
 // A stale state file can name a pid the OS has since reused, so only the port owner is stopped.
-if (listeningPids(state.port).includes(state.pid)) {
+const owned = listeningPids(state.port).includes(state.pid);
+if (owned) {
   if (process.platform === "win32") {
     spawnSync("taskkill", ["/PID", String(state.pid), "/T", "/F"], { stdio: "inherit" });
   } else {
@@ -27,4 +28,4 @@ if (!(await portIsFree(state.port))) {
   process.exit(1);
 }
 clearState();
-console.log(`stopped pid ${state.pid}; port ${state.port} is free. Evidence under artifacts/verify/ is kept.`);
+console.log(`${owned ? "stopped" : "did not find a server at"} pid ${state.pid}; port ${state.port} is free. Evidence under artifacts/verify/ is kept.`);
