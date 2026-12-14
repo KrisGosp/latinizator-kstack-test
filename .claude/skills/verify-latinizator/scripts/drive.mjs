@@ -1,11 +1,14 @@
-// Usage: node .claude/skills/verify-latinizator/scripts/drive.mjs --pr pr1 [--feature page]
+// Usage: node .claude/skills/verify-latinizator/scripts/drive.mjs --pr pr1 [--feature page|transliterate]
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, devices, webkit } from "@playwright/test";
+import { cases, twoLineSteps } from "../../../../tests/support/cases.ts";
 import { arg, readState, root } from "./state.mjs";
 
 const profiles = ["Desktop Chrome", "Pixel 7", "Desktop Safari", "iPhone 14"];
 const title = "Транслитерация на латиница";
+const inputLabel = "Текст на кирилица";
+const outputLabel = "Текст на латиница";
 
 const pr = arg("pr");
 const feature = arg("feature", "page");
@@ -28,12 +31,22 @@ const log = (line) => {
   appendFileSync(transcript, line + "\n");
 };
 
-async function drivePage(page, slug) {
+function collectErrors(page) {
   const errors = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
+
+async function capture(page, slug) {
+  writeFileSync(join(outDir, `${feature}-${slug}.aria.txt`), await page.locator("html").ariaSnapshot());
+  await page.screenshot({ path: join(outDir, `${feature}-${slug}.png`), fullPage: true });
+}
+
+async function drivePage(page, slug) {
+  const errors = collectErrors(page);
 
   log(`- action: open ${state.url}/`);
   const response = await page.goto(state.url + "/", { waitUntil: "networkidle" });
@@ -51,13 +64,69 @@ async function drivePage(page, slug) {
     [`one h1 reading ${title}`, observed.h1.length === 1 && observed.h1[0] === title],
     ["no console errors", errors.length === 0],
   ];
-  writeFileSync(join(outDir, `${feature}-${slug}.aria.txt`), await page.locator("html").ariaSnapshot());
-  await page.screenshot({ path: join(outDir, `${feature}-${slug}.png`), fullPage: true });
+  await capture(page, slug);
   log(`- observed: ${JSON.stringify(observed)}`);
   return checks;
 }
 
-const drives = { page: drivePage };
+async function valueOnceSettled(box, want) {
+  const deadline = Date.now() + 2000;
+  let value = await box.inputValue();
+  while (value !== want && Date.now() < deadline) value = await box.inputValue();
+  return value;
+}
+
+async function driveTransliterate(page, slug) {
+  const errors = collectErrors(page);
+  log(`- action: open ${state.url}/`);
+  await page.goto(state.url + "/", { waitUntil: "networkidle" });
+  const input = page.getByLabel(inputLabel, { exact: true });
+  const output = page.getByLabel(outputLabel, { exact: true });
+
+  const text = {
+    title: await page.title(),
+    h1: await page.getByRole("heading", { level: 1 }).allInnerTexts(),
+    labels: await page.locator("label").allInnerTexts(),
+  };
+  log(`- observed: ${JSON.stringify(text)}`);
+  const checks = [
+    [`title is ${title}`, text.title === title],
+    [`one h1 reading ${title}`, text.h1.length === 1 && text.h1[0] === title],
+    [`labels read ${inputLabel}, ${outputLabel}`, text.labels.join("|") === `${inputLabel}|${outputLabel}`],
+  ];
+
+  log(`- action: type each of ${cases.length} CSV inputs key by key into an emptied box`);
+  for (const row of cases) {
+    await input.fill("");
+    await input.pressSequentially(row.input);
+    const shown = await valueOnceSettled(output, row.expected);
+    log(`- observed: ${JSON.stringify({ typed: row.input, output: shown })}`);
+    checks.push([`typed ${JSON.stringify(row.input)} shows ${JSON.stringify(row.expected)}`, shown === row.expected]);
+  }
+
+  log("- action: type the two-line case key by key with Enter between the lines, reading the output after each key");
+  await input.fill("");
+  let expected = "";
+  const mismatches = [];
+  for (const [key, latin] of twoLineSteps) {
+    if (key === "Enter") await input.press("Enter");
+    else await input.pressSequentially(key);
+    expected += latin;
+    const shown = await valueOnceSettled(output, expected);
+    if (shown !== expected) mismatches.push({ after: key, expected, shown });
+  }
+  const twoLine = { keys: twoLineSteps.length, input: await input.inputValue(), output: await output.inputValue(), mismatches };
+  log(`- observed: ${JSON.stringify(twoLine)}`);
+  checks.push([`two-line output right after each of ${twoLineSteps.length} keys`, mismatches.length === 0]);
+  checks.push(["two-line output ends as Zhelyo Tsvetkov, line break, ul. Yuriy Venelin 5", twoLine.output === "Zhelyo Tsvetkov\nul. Yuriy Venelin 5"]);
+
+  await capture(page, slug);
+  log(`- observed: ${JSON.stringify({ consoleErrors: errors })}`);
+  checks.push(["no console errors", errors.length === 0]);
+  return checks;
+}
+
+const drives = { page: drivePage, transliterate: driveTransliterate };
 if (!drives[feature]) {
   console.error(`unknown --feature ${feature}. Known: ${Object.keys(drives).join(", ")}`);
   process.exit(1);

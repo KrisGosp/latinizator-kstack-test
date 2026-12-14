@@ -29,3 +29,4 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 ## Features
 
 - [Page](./page.md) (`page`) covers the heading, the document title, and `lang="bg"`.
+- [Transliterate](./transliterate.md) (`transliterate`) covers the two labelled boxes, every CSV row typed key by key, and the two-line case checked after each key.
