@@ -272,35 +272,35 @@ Each live box saves its transcript and screenshots under `artifacts/verify/<pr>/
 
 **Depends on**
 
-- [ ] PR2 merged.
-- [ ] The user connected Vercel and supplied the live URL.
+- [x] PR2 merged.
+- [x] The user connected Vercel and supplied the live URL.
 
 **Files**
 
-- [ ] `src/platform/copy-text.ts`, `src/ui/Transliterator.tsx`
-- [ ] `tests/copy-text.test.ts`, `tests/e2e/copy.spec.ts`, `playwright.config.ts`, `scripts/verify-live.mjs`, `package.json`
-- [ ] `.claude/skills/verify-latinizator/SKILL.md` (live target), `features/copy.md`
+- [x] `src/platform/copy-text.ts`, `src/ui/Transliterator.tsx`
+- [x] `tests/copy-text.test.ts`, `tests/e2e/copy.spec.ts`, `playwright.config.ts`, `scripts/verify-live.mjs`, `package.json`
+- [x] `.claude/skills/verify-latinizator/SKILL.md` (live target), `features/copy.md`
 
 **Change**
 
-- [ ] Add the button and status per [Copy behavior](#copy-behavior), and `npm run verify:live -- <url>`.
+- [x] Add the button and status per [Copy behavior](#copy-behavior), and `npm run verify:live -- <url>`.
 
 **Result**
 
-- [ ] One click puts exactly the shown output on the clipboard.
+- [x] One click puts exactly the shown output on the clipboard.
 
 **Unit**
 
-- [ ] `tests/copy-text.test.ts` covers `writeText` success, `writeText` missing, `writeText` rejecting, and both paths failing (returns `false`).
-- [ ] `npm run verify` exits 0.
+- [x] `tests/copy-text.test.ts` covers `writeText` success, `writeText` missing, `writeText` rejecting, and both paths failing (returns `false`).
+- [x] `npm run verify` exits 0.
 
 **Live** (before merge, with `verify-latinizator`, local production build)
 
-- [ ] Chromium profiles: type two lines, click `Копирай`, paste into another field with the keyboard. Pass when the pasted text equals the output and the status reads `Копирано`.
-- [ ] WebKit profiles: same steps with the `writeText` spy. Pass when the recorded string equals the output.
-- [ ] All profiles: remove `navigator.clipboard`, then make `writeText` reject. Pass when the fallback copies the same text (Chromium by paste, WebKit by the recorded selection).
-- [ ] All profiles: make both paths fail. Pass when the status reads `Копирането не успя`.
-- [ ] Pass when the button is disabled on an empty page and reads `Копирай`.
+- [x] Chromium profiles: type two lines, click `Копирай`, paste into another field with the keyboard. Pass when the pasted text equals the output and the status reads `Копирано`.
+- [x] WebKit profiles: same steps with the `writeText` spy. Pass when the recorded string equals the output.
+- [x] All profiles: remove `navigator.clipboard`, then make `writeText` reject. Pass when the fallback copies the same text (Chromium by paste, WebKit by the recorded selection).
+- [x] All profiles: make both paths fail. Pass when the status reads `Копирането не успя`.
+- [x] Pass when the button is disabled on an empty page and reads `Копирай`.
 
 **Live** (after merge, against the live URL)
 
@@ -311,9 +311,9 @@ Each live box saves its transcript and screenshots under `artifacts/verify/<pr>/
 
 **Perf**
 
-- [ ] Metric: time from click to status text. Baseline: `main` has no button, so record the first number. Fail above 500 ms.
-- [ ] Rerun the PR2 keystroke probe against `main` first, then the branch. Fail above 100 ms.
-- [ ] Script bytes: measure `main` first. Fail above 170,000 bytes gzipped.
+- [x] Metric: time from click to status text. Baseline: `main` has no button, so record the first number. Fail above 500 ms.
+- [x] Rerun the PR2 keystroke probe against `main` first, then the branch. Fail above 100 ms.
+- [x] Script bytes: measure `main` first. Fail above 170,000 bytes gzipped.
 
 **Review**
 
