@@ -8,7 +8,7 @@ Estimates are the manager's own, with 20-30% buffer.
 
 | PR | Goal | Estimate (with buffer) | Actual | Verdict |
 |----|------|------------------------|--------|---------|
-| PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | | |
+| PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | about 12 min (lead session) | VERIFIED, merged (c5c7154) |
 | PR2 | The page transliterates | 1.5 h | | |
 | PR3 | Copy button and live-page check | 2 h | | |
 
@@ -20,6 +20,7 @@ Blocking findings solved by hand-out order or command text instead of a replan. 
 |----|-----------|
 | PR1 | `docs/PROJECT.md` has an uncommitted edit by the user (section 6, ѝ). Leave it uncommitted and do not discard it. |
 | PR2 | PROJECT.md section 6 says ѝ is written i. This overrides the plan wherever it says ѝ passes through (rules, the third Unit box, Needs the user item 4). ѝ gives i and Ѝ gives I; both are letters inside a word and count for ALL CAPS. Normalize и + U+0300 (and И + U+0300) to ѝ (Ѝ) before conversion, as for the breve. The unit test expects Каза ѝ to give Kaza i, and `fixtures/cases.csv` gets that row. |
+| PR2 | `docs/PROJECT.md` still has the user's uncommitted edit (section 6, ѝ). Leave it uncommitted and do not discard it. |
 
 ## For the plan review
 
@@ -59,6 +60,13 @@ Found but not fixed. Revisit after the MVP.
 | PLAN review 2 | 100 ms keystroke gate may be flaky without warm-up keystrokes. | Minor | Watch in PR2. |
 | PLAN review 2 | Copy fallback after an async `writeText` rejection may fail on real Safari; unproven. | Minor | Watch in PR3; iPhone test after deploy. |
 | PLAN review 2 | Node version is not pinned for Vercel (`engines`). | Minor | Watch at PR3 deploy check. |
+| PR1 review | The architect-skill box is ticked, but nothing shows the skill was run. The layout matches the plan. | Minor | Log only. |
+| PR1 review | `src/app/icon.svg` is not in PR1's file list (added to avoid a favicon 404). | Minor | Accepted. |
+| PR1 review | Lint gaps in `domain`/`platform`: `globalThis`, `self`, `location`, dynamic `import()`, and `.mts`/`.js` files are not checked. | Minor | Log only. |
+| PR1 review | A killed architecture test leaves `__probe_*` folders that make `eslint .` fail. | Minor | Log only. |
+| PR1 review | Verify skill scripts: `doctor.mjs` and `drive.mjs` crash instead of reporting FAIL; `launch.mjs` checks the port on 127.0.0.1 only. | Minor | Log only. |
+| PR1 review | `engines.node` is `>=24`, so Vercel may move to a new major. `24.x` would pin it. | Minor | Watch at PR3 deploy check. |
+| PR1 review | ESLint 9.39.5 is deprecated. The plan chose it for peer compatibility. | Minor | Log only. |
 
 ## Cut or deferred
 
@@ -72,3 +80,5 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: plan review 2 (conditions included): PASS, minor findings on the issue list.
 - 2026-12-14: plan approved.
 - 2026-12-14: handed out PR1. The planning run finished (7200ced).
+- 2026-12-14: PR1 VERIFIED (fresh reviewer reran every box, no blocking findings). Merged PR #1 (c5c7154).
+- 2026-12-14: handed out PR2. The user can connect Vercel now; the live URL is needed before PR3.
