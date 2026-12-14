@@ -9,7 +9,7 @@ Estimates are the manager's own, with 20-30% buffer.
 | PR | Goal | Estimate (with buffer) | Actual | Verdict |
 |----|------|------------------------|--------|---------|
 | PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | about 12 min (lead session) | VERIFIED, merged (c5c7154) |
-| PR2 | The page transliterates | 1.5 h | | |
+| PR2 | The page transliterates | 1.5 h | about 20 min (lead session) | VERIFIED, waiting for user review (PR #2) |
 | PR3 | Copy button and live-page check | 2 h | | |
 
 ## Conditions
@@ -67,6 +67,11 @@ Found but not fixed. Revisit after the MVP.
 | PR1 review | Verify skill scripts: `doctor.mjs` and `drive.mjs` crash instead of reporting FAIL; `launch.mjs` checks the port on 127.0.0.1 only. | Minor | Log only. |
 | PR1 review | `engines.node` is `>=24`, so Vercel may move to a new major. `24.x` would pin it. | Minor | Watch at PR3 deploy check. |
 | PR1 review | ESLint 9.39.5 is deprecated. The plan chose it for peer compatibility. | Minor | Log only. |
+| PR2 review | PLAN.md still says ѝ passes through (rules, third Unit box, Needs the user item 4). The PR2 condition overrides it and the code is right. | Minor | Fix the text in the next plan run. |
+| PR2 review | PR #2 body does not quote the 24 CSV input and output pairs. The report does not say that layout.tsx was unchanged or list the extra files (drive.mjs, features/README.md, package files). | Minor | Log only. |
+| PR2 review | "Right after each key" checks poll for up to 2 s; latency is covered only by the 100 ms perf probe. | Minor | Log only. |
+| PR2 review | cases.test.ts counts България as the "-ия at end of input" case, which the exception handles, so removing ЮЛИЯ would still pass. | Minor | Log only. |
+| PR2 review | WebKit profiles get input events only, no keydown, for Cyrillic. | Minor | Tool limit. iPhone test after deploy. |
 
 ## Cut or deferred
 
@@ -82,3 +87,6 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: handed out PR1. The planning run finished (7200ced).
 - 2026-12-14: PR1 VERIFIED (fresh reviewer reran every box, no blocking findings). Merged PR #1 (c5c7154).
 - 2026-12-14: handed out PR2. The user can connect Vercel now; the live URL is needed before PR3.
+- 2026-12-14: PR2 VERIFIED (fresh reviewer reran every box except the user Review box, no blocking findings). Not merged: the plan needs the user review of PR #2.
+- 2026-12-14: PR2 still waiting for user review (PR #2 open, not merged). No run started. The user committed the ѝ edit to PROJECT.md (0c9f0e0, docs only, part of PR #2).
+- 2026-12-14: PR2 still waiting for user review (second check: PR #2 open and mergeable, main unchanged since the verdict, so no re-review). No Vercel deployment on the repo yet. No run started.
