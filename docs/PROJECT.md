@@ -55,6 +55,7 @@ None.
 - The user tests nothing by hand before deploy. Agent checks alone decide "Done". The user spot-checks the cases and tries copy on an iPhone after deploy; problems found then are fixed afterwards.
 - The page is public and the repo is public.
 - translate "ѝ" to "i"
+- Live URL: https://latinizator-kstack-test.vercel.app (Vercel builds main on every push; PRs get preview deployments)
 
 ### Inputs the user supplies
 | What | Where it goes | Needed before |
