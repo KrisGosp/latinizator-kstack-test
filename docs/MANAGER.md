@@ -10,7 +10,7 @@ Estimates are the manager's own, with 20-30% buffer.
 |----|------|------------------------|--------|---------|
 | PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | about 12 min (lead session) | VERIFIED, merged (c5c7154) |
 | PR2 | The page transliterates | 1.5 h | about 20 min (lead session) | VERIFIED, merged (4340f9c) |
-| PR3 | Copy button and live-page check | 2 h | about 45 min (lead session) | VERIFIED, waiting for user merge |
+| PR3 | Copy button and live-page check | 2 h | about 45 min (lead session) | VERIFIED, merged (2f19084), after-merge Live boxes passed |
 
 ## Conditions
 
@@ -77,8 +77,23 @@ Found but not fixed. Revisit after the MVP.
 | PR3 review | The perf numbers in the report and PR body did not reproduce: click to status reached 125 ms under `npm run verify` (report 14.9 ms, limit 500 ms). | Minor | Log only. |
 | PR3 review | `tests/support/clipboard.ts`, `README.md` and the verify-skill feature docs changed but are not in the PR3 file list or the report. | Minor | Log only. |
 | PR3 review | The copy fallback after a refused `writeText` runs outside the click, so real Safari may block it. The main path is unaffected. | Minor | iPhone test after deploy. |
+| PR3 after merge | Vercel served a Security Checkpoint (403) to headless WebKit after about 400 automated page loads, so a soon rerun of `verify:live` fails in WebKit. It was still on at the manager's recheck. Chromium and curl got 200. `verify:live` does not name this cause. | Minor | Check on the iPhone; see "Look at when done". |
+| PR3 after merge | Headless WebKit on macOS can paste, unlike the plan's Windows prototype. `copy.spec` still uses a spy in WebKit and pastes back into the input, not another field. The reviewer's own paste check into another field passed (Chromium live, WebKit on a local build of the merge). | Minor | Log only. |
 
 ## Cut or deferred
+
+None.
+
+## Look at when done
+
+None of these blocked the release.
+
+| What | Already checked |
+|------|-----------------|
+| Open the live page in Safari on an iPhone, press `Копирай`, paste elsewhere. A Security Checkpoint that does not clear by itself points to Vercel's Firewall settings. | Emulated iPhone 14 passed every check on the live page before the checkpoint started. No real device. |
+| Spot-check `fixtures/cases.csv`. | All 24 rows match the table in PROJECT.md (reviewer's own converter) and the live page shows them in four profiles. |
+| Desktop Safari and Android Chrome on real devices, if wanted. | Emulated only, as the plan accepts. |
+| PR2 and PR3 diffs (both merged by you). | Each was verified by a fresh reviewer before the merge. |
 
 ## Log
 
@@ -97,3 +112,5 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: PR2 still waiting for user review (second check: PR #2 open and mergeable, main unchanged since the verdict, so no re-review). No Vercel deployment on the repo yet. No run started.
 - 2026-12-14: PR2 accepted: the user merged PR #2 (4340f9c), Vercel reports success and the live page loads. The live URL is supplied (73aca27). Handed out PR3.
 - 2026-12-14: PR3 VERIFIED (fresh reviewer reran every before-merge box, no blocking findings). Not merged: the plan needs the user review of PR #3. The three after-merge Live boxes are still to run.
+- 2026-12-14: PR3 accepted: the user merged PR #3 (2f19084; head c8c2aae, base main 5ecd685, nothing else landed in between). A fresh reviewer ran the three after-merge Live boxes and they passed (deploy status success, `verify:live` 148 of 148, drives all PASS), as did every Done item in PROJECT.md section 2. No blocking findings.
+- 2026-12-14: MVP done. No run started; the later list is empty.
