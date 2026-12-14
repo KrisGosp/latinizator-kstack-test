@@ -50,3 +50,4 @@ Found but not fixed. Revisit after the MVP.
 One line per event: plan approved, verdict for a PR, fix round opened, cut.
 
 - 2026-12-14: intake done, PROJECT.md written.
+- 2026-12-14: handed out the planning run (docs/PLAN.md). The earlier manager session failed before any planning session ran (loop.log), so there is no earlier result.
