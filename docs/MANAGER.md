@@ -10,7 +10,7 @@ Estimates are the manager's own, with 20-30% buffer.
 |----|------|------------------------|--------|---------|
 | PR1 | Foundation: folders, lint boundaries, tests, `npm run verify`, verify skill | 1.5 h | about 12 min (lead session) | VERIFIED, merged (c5c7154) |
 | PR2 | The page transliterates | 1.5 h | about 20 min (lead session) | VERIFIED, merged (4340f9c) |
-| PR3 | Copy button and live-page check | 2 h | | |
+| PR3 | Copy button and live-page check | 2 h | about 45 min (lead session) | VERIFIED, waiting for user merge |
 
 ## Conditions
 
@@ -74,6 +74,9 @@ Found but not fixed. Revisit after the MVP.
 | PR2 review | "Right after each key" checks poll for up to 2 s; latency is covered only by the 100 ms perf probe. | Minor | Log only. |
 | PR2 review | cases.test.ts counts България as the "-ия at end of input" case, which the exception handles, so removing ЮЛИЯ would still pass. | Minor | Log only. |
 | PR2 review | WebKit profiles get input events only, no keydown, for Cyrillic. | Minor | Tool limit. iPhone test after deploy. |
+| PR3 review | The perf numbers in the report and PR body did not reproduce: click to status reached 125 ms under `npm run verify` (report 14.9 ms, limit 500 ms). | Minor | Log only. |
+| PR3 review | `tests/support/clipboard.ts`, `README.md` and the verify-skill feature docs changed but are not in the PR3 file list or the report. | Minor | Log only. |
+| PR3 review | The copy fallback after a refused `writeText` runs outside the click, so real Safari may block it. The main path is unaffected. | Minor | iPhone test after deploy. |
 
 ## Cut or deferred
 
@@ -93,3 +96,4 @@ One line per event: plan approved, verdict for a PR, fix round opened, cut.
 - 2026-12-14: PR2 still waiting for user review (PR #2 open, not merged). No run started. The user committed the ѝ edit to PROJECT.md (0c9f0e0, docs only, part of PR #2).
 - 2026-12-14: PR2 still waiting for user review (second check: PR #2 open and mergeable, main unchanged since the verdict, so no re-review). No Vercel deployment on the repo yet. No run started.
 - 2026-12-14: PR2 accepted: the user merged PR #2 (4340f9c), Vercel reports success and the live page loads. The live URL is supplied (73aca27). Handed out PR3.
+- 2026-12-14: PR3 VERIFIED (fresh reviewer reran every before-merge box, no blocking findings). Not merged: the plan needs the user review of PR #3. The three after-merge Live boxes are still to run.
